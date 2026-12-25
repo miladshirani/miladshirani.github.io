@@ -69,7 +69,8 @@
     .rt-read { font-size: .74rem; line-height: 1.3; color: #a9b3cb; } .rt-read b { display: block; font: 500 1.05rem var(--font-m); color: #fff; font-variant-numeric: tabular-nums; }
     .rt-map { display: block; width: 100%; height: 100%; min-height: 232px; cursor: crosshair; touch-action: none; }
     .rt-none { display: none; padding: 1rem 1.25rem; } .rt-off .rt-none { display: block; } .rt-off .rt-stage, .rt-off .rt-panel { display: none; }
-    @media (max-width: 760px) { .rt-panel { grid-template-columns: minmax(0, 1fr); } .rt-view { aspect-ratio: 5 / 4; } .rt-state { left: 1rem; right: 1rem; bottom: .8rem; max-width: none; } .rt-reads { grid-template-columns: repeat(2, auto); } }
+    @media (max-width: 760px) { .rt-panel { grid-template-columns: minmax(0, 1fr); padding: 1rem; gap: 1.2rem; } .rt-state { position: static; max-width: none; padding: .1rem 1rem .9rem; } .rt-name { font-size: 1.15rem; } .rt-say { min-height: 2.6em; } .rt-reads { grid-template-columns: repeat(4, auto); } }
+    @media (max-width: 480px) { .rt-view { aspect-ratio: 3 / 2; } .rt-reads { grid-template-columns: repeat(2, auto); } }
   </style>
 </head>
 <body data-page="research">
@@ -132,7 +133,8 @@
           </div>
           <p class="rt-none">This demo needs WebGL, which is not available in this browser.</p>
         </div>
-        <p data-reveal>The map shows which shape appears when the twist is raised from zero at a fixed tension. Up to a tension of about \( 0.45\,EI/a^2 \) the wire folds into a supercoil, where \( a \) is its radius. From about \( 0.65\,EI/a^2 \) it winds into a solenoid. In between it forms a coil with a loop in it. The shape also depends on the path, so changing the loads in a different order can lead somewhere else.</p>
+        <p data-reveal>The map shows which shape appears when the twist is raised from zero at a fixed tension. Up to a tension of about \( 0.45\,EI/a^2 \) the wire folds into a supercoil, where \( a \) is its radius. From about \( 0.65\,EI/a^2 \) it winds into a solenoid. In between it forms a coil with a loop in it.</p>
+        <p data-reveal>The two shapes can also coexist, so the result depends on the path. Press <em>Strong pull</em>, wait for the solenoid, then lower the tension to 0.4. The solenoid stays, although a wire twisted from zero at that tension makes a supercoil. At a tension of 0.6 the finite elements settled in a solenoid, which has about 2.5% less energy than the looped coil.</p>
         <p data-reveal>Stretched rubber filaments show the same two shapes when twisted (<a href="https://doi.org/10.1103/PhysRevLett.95.057801" target="_blank" rel="noopener">Ghatak and Mahadevan, 2005</a>), and later simulations connect the solenoid to coiled-fiber artificial muscles (<a href="https://doi.org/10.1103/PhysRevLett.123.208003" target="_blank" rel="noopener">Charles, Gazzola and Mahadevan, 2019</a>).</p>
         <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/solenoid_compare-poster.jpg" data-from-start data-gif="Figures/Elastic-Rods/solenoid_compare.webp" width="1280" height="760" alt="A straight wire twisted under a weak pull folds into a supercoil, and under a strong pull winds into a solenoid, computed by a neural network and by finite elements" loading="lazy" decoding="async" /><figcaption>Weak pull (left) and strong pull (right), from zero twist · neural network (top) and finite elements (bottom) · color: out-of-plane displacement; the line on the surface shows the twist</figcaption></figure>
         <p data-reveal>The network and the finite elements were run separately on this wire. Both leave the straight state at the same load step and settle in the same supercoil and the same solenoid.</p>
@@ -143,6 +145,7 @@
             <tr><td>Weak pull, supercoil</td><td>0.05</td><td>4.5</td><td>140.9</td><td>140.8</td><td>0.07%</td><td>2.13</td><td>2.13</td><td>0.24%</td></tr>
             <tr><td>Weak pull, supercoil</td><td>0.05</td><td>6.4</td><td>317.1</td><td>316.8</td><td>0.10%</td><td>2.57</td><td>2.57</td><td>0.04%</td></tr>
             <tr><td>Weak pull, supercoil</td><td>0.05</td><td>9.5</td><td>818.9</td><td>817.8</td><td>0.13%</td><td>2.92</td><td>2.92</td><td>0.17%</td></tr>
+            <tr><td>Weak pull, supercoil</td><td>0.05</td><td>12.7</td><td>1602.7</td><td>1600.3</td><td>0.15%</td><td>3.11</td><td>3.11</td><td>0.39%</td></tr>
             <tr><td>Strong pull, straight</td><td>0.8</td><td>14.6</td><td>1962.8</td><td>1962.8</td><td>&lt;0.01%</td><td>–</td><td>–</td><td>&lt;0.01%</td></tr>
             <tr><td>Strong pull, solenoid</td><td>0.8</td><td>15.3</td><td>2125.1</td><td>2118.9</td><td>0.29%</td><td>3.08</td><td>3.09</td><td>0.12%</td></tr>
             <tr><td>Strong pull, solenoid</td><td>0.8</td><td>15.9</td><td>2362.7</td><td>2355.3</td><td>0.31%</td><td>3.56</td><td>3.57</td><td>0.05%</td></tr>

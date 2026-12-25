@@ -150,12 +150,12 @@
   }
   function labels() { oTw.textContent = want.turns.toFixed(1) + " turns"; oTe.textContent = want.tt.toFixed(2); sTw.setAttribute("aria-valuetext", oTw.textContent); sTe.setAttribute("aria-valuetext", "tension " + oTe.textContent); }
   function set(o) { if (o.turns != null) want.turns = o.turns; if (o.tt != null) want.tt = o.tt; sTw.value = want.turns; sTe.value = want.tt; labels(); wake(); }
-  function wake() { quiet = 0; if (!live) { live = true; requestAnimationFrame(loop); } }
+  function wake() { quiet = 0; if (!live) { live = true; loop.t = 0; requestAnimationFrame(loop); } }
 
   /* ---------- time ---------- */
-  function physics(ms) {
+  function physics(ms, most) {
     var t0 = performance.now(), P = want.turns * TAU, T = want.tt / a / a, k = 0;
-    while (performance.now() - t0 < ms && k < 420) {
+    while (performance.now() - t0 < ms && k < most) {
       var dp = P - rod.Phi, dT = T - rod.T; rod.Phi += Math.max(-0.02, Math.min(0.02, dp)); rod.T += Math.max(-1.2, Math.min(1.2, dT)); rod.step(20); k += 20; tick += 20;
       if (tick % 4000 === 0 && (dp || dT || rod.lateral() < 0.2 * a)) rod.kick(0.3);
     }
@@ -167,7 +167,7 @@
   }
   function loop() {
     if (!seen || document.hidden) { live = false; return; }
-    var calm = physics(9); turnView(); draw(); if ((loop.n = (loop.n || 0) + 1) % 3 === 0) { report(); chart(); }
+    var now = performance.now(), el = Math.min(40, now - (loop.t || now)); loop.t = now; var calm = physics(9, Math.max(60, 17 * el));   /* about 17,000 steps per second on any screen */ turnView(); draw(); if ((loop.n = (loop.n || 0) + 1) % 3 === 0) { report(); chart(); }
     quiet = calm ? quiet + 1 : 0; if (quiet > 90) { report(); chart(); live = false; return; } requestAnimationFrame(loop);
   }
   sTw.addEventListener("input", function () { set({ turns: +sTw.value }); }); sTe.addEventListener("input", function () { set({ tt: +sTe.value }); });
@@ -178,5 +178,5 @@
   rod.T = want.tt / a / a; rod.step(20); labels(); draw(); report(); chart(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(chart);
   live = false; var first = true;
   new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) { if (first && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) set({ turns: 6, tt: 0.05 }); first = false; wake(); } }, { threshold: 0.35 }).observe(cv);
-  box._rod = rod; box._set = set; box._sim = function (steps) { var c = false; for (var k = 0; k < steps && !c; k += 420) c = physics(1e9); turnView(true); snapView = true; draw(); report(); chart(); return k; };
+  box._rod = rod; box._set = set; box._sim = function (steps) { var c = false; for (var k = 0; k < steps && !c; k += 420) c = physics(1e9, 420); turnView(true); snapView = true; draw(); report(); chart(); return k; };
 })();

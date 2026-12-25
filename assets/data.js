@@ -213,11 +213,11 @@ window.SITE = {
       why: "Thin wires and rings buckle, loop and supercoil when twisted. Simulating it takes exact rotations, self-contact and a solver that survives the instability.",
       struct: {
         problem: "Instabilities of long, thin wires, rings and springs, from the first buckle to self-contact and supercoiling.",
-        method: "The energy of a Cosserat rod, minimized by a small neural network with exact director kinematics; no training data. Finite elements with Newton–Raphson and dynamic relaxation as reference.",
+        method: "The energy of a Cosserat rod, minimized by a Data-Free Physics AI model with exact director kinematics; no training data. Finite elements with Newton–Raphson and dynamic relaxation as reference.",
         physics: "Cosserat rod theory with large rotations: center line and directors, stretching, bending, twist and self-contact.",
-        result: "Network and finite elements agree on the same branch to 0.6% in energy, 1.3% in moment and 0.2% of the length in shape."
+        result: "The Data-Free Physics AI model and finite elements agree on the same branch to 0.6% in energy, 1.3% in moment and 0.2% of the length in shape."
       },
-      summary: "Neural networks trained on energy alone, then checked against finite elements through buckling, snapping and self-contact." },
+      summary: "Data-Free Physics AI models trained on energy alone, then checked against finite elements through buckling, snapping and self-contact." },
     { title: "Physics Enforced Operator Learning", href: "research-physics-enforced-operator-learning.html",
       cats: ["physics-ai"], year: "2026", featured: true, inFeatures: true,
       status: { kind: "ongoing", label: "Preprint · in progress" },

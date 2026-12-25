@@ -89,14 +89,14 @@
 
         <h2 data-reveal>A thin wire under twist</h2>
         <p data-reveal>A straight wire, 100 diameters long, is held in tension while one end is turned. It stays straight up to a critical twist \( \Phi_c \) of about three turns. Just beyond it the wire buckles into a helix, the helix gathers into a loop, and the loop touches itself and winds into a supercoil. The distance between the ends drops to about a quarter of the length, and the twisting moment falls from 14 to 2.6 \( EI/L \).</p>
-        <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/rod_thin-poster.jpg" data-gif="Figures/Elastic-Rods/rod_thin.webp" width="1600" height="900" alt="A thin wire under tension is twisted until it buckles, forms a loop and supercoils" loading="lazy" decoding="async" /><figcaption>Thin wire under tension · neural network · color: out-of-plane displacement; the line on the surface shows the twist</figcaption></figure>
+        <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/rod_full-poster.jpg" data-gif="Figures/Elastic-Rods/rod_full.webp" width="1280" height="1020" alt="A straight wire twisted from zero until it buckles, loops and supercoils, computed by a neural network and by finite elements" loading="lazy" decoding="async" /><figcaption>Thin wire under tension, from zero twist · neural network (top) and finite elements (bottom) at the same twist · color: out-of-plane displacement; the line on the surface shows the twist</figcaption></figure>
         <p data-reveal>The directors \( \boldsymbol d_1 \) (blue) and \( \boldsymbol d_2 \) (green) show what the wire is doing. They wind steadily around the straight wire while it stores twist. When it coils, that winding is traded for bending and writhe.</p>
-        <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/rod_directors-poster.jpg" data-gif="Figures/Elastic-Rods/rod_directors.webp" width="1280" height="760" alt="Twisted wire with director arrows buckling into a loop and a supercoil" loading="lazy" decoding="async" /><figcaption>Directors of the cross-section along the wire · neural network</figcaption></figure>
+        <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/rod_directors-poster.jpg" data-gif="Figures/Elastic-Rods/rod_directors.webp" width="1280" height="1020" alt="Twisted wire with director arrows buckling into a loop and a supercoil, neural network and finite elements" loading="lazy" decoding="async" /><figcaption>Directors of the cross-section along the wire · neural network (top) and finite elements (bottom)</figcaption></figure>
 
         <h2 data-reveal>A thin ring</h2>
         <p data-reveal>Cut a ring, twist one end, and glue it back. Below the critical twist it remains a perfect circle. Above it the ring snaps into a figure-eight. A little more twist, between 1.02 and 1.05 \( \Phi_c \), brings a second transition: the two strands start to wind around each other, and each further turn adds to the supercoil. The same competition between twist and bending shapes telephone cords, marine cables and closed loops of DNA.</p>
-        <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/ring_thin-poster.jpg" data-gif="Figures/Elastic-Rods/ring_thin.webp" width="1600" height="900" alt="A thin twisted ring snaps from a circle to a figure-eight and then supercoils" loading="lazy" decoding="async" /><figcaption>Thin ring · neural network · color: out-of-plane displacement; the line on the surface shows the twist</figcaption></figure>
-        <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/ring_directors-poster.jpg" data-gif="Figures/Elastic-Rods/ring_directors.webp" width="1280" height="760" alt="Twisted ring with director arrows folding into a figure-eight and a supercoil" loading="lazy" decoding="async" /><figcaption>Directors of the cross-section along the ring · neural network</figcaption></figure>
+        <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/ring_compare-poster.jpg" data-gif="Figures/Elastic-Rods/ring_compare.webp" width="1280" height="640" alt="The twisted ring computed by a neural network and by finite elements, side by side" loading="lazy" decoding="async" /><figcaption>Thin ring · neural network (left) and finite elements (right) at the same twist · color: out-of-plane displacement; the line on the surface shows the twist</figcaption></figure>
+        <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/ring_directors-poster.jpg" data-gif="Figures/Elastic-Rods/ring_directors.webp" width="1600" height="660" alt="Twisted ring with director arrows folding into a figure-eight and a supercoil, neural network and finite elements" loading="lazy" decoding="async" /><figcaption>Directors of the cross-section along the ring · neural network (left) and finite elements (right)</figcaption></figure>
 
         <h2 data-reveal>How the neural network solves it</h2>
         <p data-reveal>There is no training data. A small network, two hidden layers and about 750 weights, takes the arc length \( s \) and returns the center line \( \boldsymbol r(s) \) and an auxiliary vector that fixes the directors. Energy (1) is the loss, so training the network and finding the equilibrium are the same calculation.</p>
@@ -128,32 +128,32 @@
             <li><span class="f-t">Back to Newton–Raphson</span><span class="f-m">&Vert;R&Vert; below tolerance, K positive definite</span><span class="f-s">Polishes the new equilibrium and confirms that it is stable.</span></li>
           </ol>
         </figure>
-        <div class="tab-table" data-reveal style="margin-bottom:1.6rem"><table><caption>Finite element results for the ring · energy and moment in EI/L</caption>
-          <thead><tr><th>Φ/Φ<sub>c</sub></th><th>State</th><th>Solver</th><th>Energy</th><th>Moment</th><th>Writhe</th></tr></thead>
+        <div class="tab-table" data-reveal style="margin-bottom:1.6rem"><table><caption>The ring, state by state · energy and moment in EI/L</caption>
+          <thead><tr><th>Φ/Φ<sub>c</sub></th><th>State</th><th>FEA solver</th><th>Energy<br />network / FEA</th><th>Error</th><th>Moment, FEA</th><th>Writhe, FEA</th></tr></thead>
           <tbody>
-            <tr><td>0.50</td><td>Circle, storing twist</td><td>Newton–Raphson</td><td>38.97</td><td>5.44</td><td>0.00</td></tr>
-            <tr><td>0.98</td><td>Circle, close to the limit</td><td>Newton–Raphson</td><td>93.63</td><td>10.66</td><td>0.00</td></tr>
-            <tr class="hl"><td>1.02</td><td>Snap to a figure-eight</td><td>Dynamic relaxation</td><td>79.49</td><td>4.77</td><td>1.31</td></tr>
-            <tr class="hl"><td>1.05</td><td>Second transition</td><td>Dynamic relaxation</td><td>80.65</td><td>2.80</td><td>1.79</td></tr>
-            <tr><td>1.10</td><td>Supercoil</td><td>Newton–Raphson</td><td>82.65</td><td>2.87</td><td>1.89</td></tr>
-            <tr class="hl"><td>1.50</td><td>Supercoil, contact changing</td><td>Dynamic relaxation</td><td>100.70</td><td>3.52</td><td>2.65</td></tr>
-            <tr><td>1.90</td><td>Tighter supercoil</td><td>Newton–Raphson</td><td>122.70</td><td>4.28</td><td>3.40</td></tr>
+            <tr><td>0.50</td><td>Circle, storing twist</td><td>Newton–Raphson</td><td>38.98 / 38.97</td><td>0.03%</td><td>5.44</td><td>0.00</td></tr>
+            <tr><td>0.98</td><td>Circle, close to the limit</td><td>Newton–Raphson</td><td>93.67 / 93.63</td><td>0.04%</td><td>10.66</td><td>0.00</td></tr>
+            <tr class="hl"><td>1.02</td><td>Snap to a figure-eight</td><td>Dynamic relaxation</td><td>79.61 / 79.49</td><td>0.15%</td><td>4.77</td><td>1.31</td></tr>
+            <tr class="hl"><td>1.05</td><td>Second transition</td><td>Dynamic relaxation</td><td>80.80 / 80.65</td><td>0.18%</td><td>2.80</td><td>1.79</td></tr>
+            <tr><td>1.10</td><td>Supercoil</td><td>Newton–Raphson</td><td>82.81 / 82.65</td><td>0.19%</td><td>2.87</td><td>1.89</td></tr>
+            <tr class="hl"><td>1.50</td><td>Supercoil, contact changing</td><td>Dynamic relaxation</td><td>101.06 / 100.70</td><td>0.36%</td><td>3.52</td><td>2.65</td></tr>
+            <tr><td>1.90</td><td>Tighter supercoil</td><td>Newton–Raphson</td><td>123.37 / 122.70</td><td>0.54%</td><td>4.28</td><td>3.40</td></tr>
           </tbody>
         </table></div>
         <p data-reveal>For the ring, the switch happened at the two physical transitions, and at five later loads where contact between the strands changed too quickly for Newton–Raphson to follow.</p>
 
         <h2 data-reveal>Network against finite elements</h2>
-        <p data-reveal>Each solver finds its own way through the snap of the ring, and both arrive at the same figure-eight and the same supercoil.</p>
-        <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/ring_compare-poster.jpg" data-gif="Figures/Elastic-Rods/ring_compare.webp" width="1280" height="640" alt="The twisted ring computed by a neural network and by finite elements, side by side" loading="lazy" decoding="async" /><figcaption>Neural network (left) and finite elements (right) at the same twist</figcaption></figure>
-        <p data-reveal>The wire is followed the same way, from zero twist through the snap to a tight supercoil. Until it buckles, the energies of the two solutions agree to every digit we print. At 1.02 times the critical twist each solver takes its own route through the snap.</p>
-        <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/rod_full-poster.jpg" data-gif="Figures/Elastic-Rods/rod_full.webp" width="1280" height="1020" alt="A straight wire twisted from zero until it buckles, loops and supercoils, computed by a neural network and by finite elements" loading="lazy" decoding="async" /><figcaption>Twisted wire from zero twist · neural network (top) and finite elements (bottom) at the same twist, each on its own path</figcaption></figure>
-        <p data-reveal>The two end in slightly different supercoils, a point we return to below. To compare numbers, we also start the finite element solver from the network's shape, so that both are on the same branch.</p>
+        <p data-reveal>In every film on this page the two solvers are at the same load. Each finds its own way through a snap. For the ring, both arrive at the same figure-eight and the same supercoil.</p>
+        <p data-reveal>For the wire, the two agree to every printed digit until it buckles, and then settle in slightly different supercoils, a point we return to below. To compare numbers beyond the snap, we also start the finite element solver from the network's shape, so that both are on the same branch.</p>
         <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/rod_compare-poster.jpg" data-gif="Figures/Elastic-Rods/rod_compare.webp" width="1280" height="760" alt="The supercoiled wire computed by a neural network and by finite elements, side by side" loading="lazy" decoding="async" /><figcaption>Supercoiled wire on the same branch · neural network (left) and finite elements (right) at the same twist</figcaption></figure>
-        <p data-reveal>Drawn on top of each other, the center lines are hard to tell apart.</p>
+        <p data-reveal>Drawn on top of each other, the center lines of the ring and the wire are hard to tell apart.</p>
         <figure class="fig-card media" data-reveal><div style="padding:1rem;background:#fff"><img src="Figures/Elastic-Rods/shape-overlay.png" width="1950" height="990" alt="Center lines from the neural network drawn over the finite element center lines for the ring and the wire at four twists each" loading="lazy" decoding="async" style="width:100%;height:auto" /></div><figcaption>Center lines after removing the rigid motion · wide line: finite elements · thin line: neural network</figcaption></figure>
-        <div class="tab-table err-table" data-reveal><table><caption>Neural network against FEA · radius 0.005 L · energy and moment in EI/L</caption>
+        <style>.article .tight th,.article .tight td{padding-left:.45rem;padding-right:.45rem;white-space:nowrap}</style>
+        <div class="tab-table err-table" data-reveal><table class="tight"><caption>Neural network against FEA · radius 0.005 L · energy and moment in EI/L</caption>
           <thead><tr><th>Case</th><th>Φ/Φ<sub>c</sub></th><th>Energy<br />network / FEA</th><th>Error</th><th>Moment<br />network / FEA</th><th>Error</th><th>Writhe<br />network / FEA</th><th>Error</th><th>Shape error</th></tr></thead>
           <tbody>
+            <tr><td>Ring</td><td>0.50</td><td>38.98 / 38.97</td><td>0.03%</td><td>5.44 / 5.44</td><td>0.05%</td><td>0 / 0</td><td>–</td><td>&lt; 0.01%</td></tr>
+            <tr><td>Ring</td><td>0.98</td><td>93.67 / 93.63</td><td>0.04%</td><td>10.66 / 10.66</td><td>0.05%</td><td>0 / 0</td><td>–</td><td>&lt; 0.01%</td></tr>
             <tr><td>Ring</td><td>1.02</td><td>79.61 / 79.49</td><td>0.15%</td><td>4.82 / 4.77</td><td>1.2%</td><td>1.30 / 1.31</td><td>0.80%</td><td>0.16%</td></tr>
             <tr><td>Ring</td><td>1.05</td><td>80.80 / 80.65</td><td>0.18%</td><td>2.81 / 2.80</td><td>0.5%</td><td>1.78 / 1.79</td><td>0.13%</td><td>0.15%</td></tr>
             <tr><td>Ring</td><td>1.10</td><td>82.81 / 82.65</td><td>0.19%</td><td>2.88 / 2.87</td><td>0.5%</td><td>1.88 / 1.89</td><td>0.15%</td><td>0.16%</td></tr>
@@ -161,13 +161,15 @@
             <tr><td>Ring</td><td>1.50</td><td>101.06 / 100.70</td><td>0.36%</td><td>3.54 / 3.52</td><td>0.7%</td><td>2.65 / 2.65</td><td>0.18%</td><td>0.16%</td></tr>
             <tr><td>Ring</td><td>1.70</td><td>111.65 / 111.16</td><td>0.44%</td><td>3.92 / 3.88</td><td>1.0%</td><td>3.02 / 3.03</td><td>0.26%</td><td>0.16%</td></tr>
             <tr><td>Ring</td><td>1.90</td><td>123.37 / 122.70</td><td>0.54%</td><td>4.33 / 4.28</td><td>1.3%</td><td>3.39 / 3.40</td><td>0.32%</td><td>0.16%</td></tr>
-            <tr class="hl"><td>Ring</td><td>all 13</td><td>largest error</td><td><strong>0.54%</strong></td><td></td><td><strong>1.3%</strong></td><td></td><td><strong>0.80%</strong></td><td><strong>0.16%</strong></td></tr>
+            <tr class="hl"><td>Ring</td><td>&gt; 1</td><td>largest error</td><td><strong>0.54%</strong></td><td></td><td><strong>1.3%</strong></td><td></td><td><strong>0.80%</strong></td><td><strong>0.16%</strong></td></tr>
+            <tr><td>Wire</td><td>0.40</td><td>−18.51 / −18.51</td><td>&lt; 0.01%</td><td>5.75 / 5.75</td><td>&lt; 0.01%</td><td>0 / 0</td><td>–</td><td>&lt; 0.01%</td></tr>
+            <tr><td>Wire</td><td>0.95</td><td>81.24 / 81.24</td><td>&lt; 0.01%</td><td>13.66 / 13.66</td><td>&lt; 0.01%</td><td>0 / 0</td><td>–</td><td>&lt; 0.01%</td></tr>
             <tr><td>Wire</td><td>1.02</td><td>47.72 / 47.60</td><td>0.25%</td><td>2.55 / 2.54</td><td>0.3%</td><td>2.51 / 2.51</td><td>0.08%</td><td>0.06%</td></tr>
             <tr><td>Wire</td><td>1.05</td><td>49.17 / 49.04</td><td>0.26%</td><td>2.60 / 2.59</td><td>0.2%</td><td>2.59 / 2.59</td><td>0.06%</td><td>0.06%</td></tr>
             <tr><td>Wire</td><td>1.10</td><td>51.64 / 51.50</td><td>0.28%</td><td>2.68 / 2.67</td><td>0.4%</td><td>2.72 / 2.72</td><td>0.09%</td><td>0.06%</td></tr>
             <tr><td>Wire</td><td>1.20</td><td>56.83 / 56.65</td><td>0.32%</td><td>2.85 / 2.84</td><td>0.4%</td><td>2.98 / 2.99</td><td>0.10%</td><td>0.06%</td></tr>
             <tr><td>Wire</td><td>1.30</td><td>62.36 / 62.13</td><td>0.37%</td><td>3.05 / 3.03</td><td>0.6%</td><td>3.24 / 3.25</td><td>0.13%</td><td>0.06%</td></tr>
-            <tr class="hl"><td>Wire</td><td>all 5</td><td>largest error</td><td><strong>0.37%</strong></td><td></td><td><strong>0.6%</strong></td><td></td><td><strong>0.13%</strong></td><td><strong>0.06%</strong></td></tr>
+            <tr class="hl"><td>Wire</td><td>&gt; 1</td><td>largest error</td><td><strong>0.37%</strong></td><td></td><td><strong>0.6%</strong></td><td></td><td><strong>0.13%</strong></td><td><strong>0.06%</strong></td></tr>
           </tbody>
         </table></div>
         <p class="ref" data-reveal>Errors are relative to the finite element value and computed before rounding. Energies include the contact penalty. The shape error is the root-mean-square distance between the two center lines after removing the rigid motion, divided by the length. The ring results are independent. For the wire, the finite element solution was started from the network's shape, for the reason given below. Doubling the finite element mesh changed the energy of the ring by less than 0.01% at 1.05 Φ<sub>c</sub>, the load where this was checked.</p>
@@ -187,20 +189,24 @@
         <h3 class="sub" data-reveal>Releasing a curved wire</h3>
         <p data-reveal>A naturally curved wire is held straight by tension, with ends that cannot turn. When the tension drops below a critical value the wire starts to curl. Since its ends cannot turn, it forms two helices of opposite handedness that meet in the middle, as the tendrils of climbing plants do.</p>
         <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/curved_released-poster.jpg" data-gif="Figures/Elastic-Rods/curved_released.webp" width="1280" height="480" alt="A naturally curved wire released from tension forms two helices of opposite handedness" loading="lazy" decoding="async" /><figcaption>Curved wire released from tension · neural network (left) and finite elements (right) at the same load</figcaption></figure>
-        <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/curved_directors-poster.jpg" data-gif="Figures/Elastic-Rods/curved_directors.webp" width="1280" height="600" alt="The released curved wire with director arrows, winding one way on the left half and the other way on the right half" loading="lazy" decoding="async" /><figcaption>Directors of the cross-section along the released wire · finite elements</figcaption></figure>
+        <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/curved_directors-poster.jpg" data-gif="Figures/Elastic-Rods/curved_directors.webp" width="1280" height="840" alt="The released curved wire with director arrows, winding one way on the left half and the other way on the right half, neural network and finite elements" loading="lazy" decoding="async" /><figcaption>Directors of the cross-section along the released wire · neural network (top) and finite elements (bottom)</figcaption></figure>
         <h3 class="sub" data-reveal>Pulling a spring</h3>
         <p data-reveal>Pulling the spring produces no instability. It stays stable until the wire is 97% straight, and Newton–Raphson converges at every load. The network follows the same path: at every load the two shapes differ by less than 0.01% of the length, and the energies by about 0.3%.</p>
         <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/spring_pulled_compare-poster.jpg" data-gif="Figures/Elastic-Rods/spring_pulled_compare.webp" width="1280" height="720" alt="A helical spring pulled until it is almost straight, computed by a neural network and by finite elements" loading="lazy" decoding="async" /><figcaption>Spring pulled · neural network (top) and finite elements (bottom) at the same end distance</figcaption></figure>
         <figure class="fig-card media" data-reveal><div style="padding:1rem;background:#fff"><img src="Figures/Elastic-Rods/spring-paths.png" width="1860" height="600" alt="Spring energy against end rotation, energy of the pulled spring, and end distance of the released wire" loading="lazy" decoding="async" style="width:100%;height:auto" /></div><figcaption>Load paths of the spring and the curved wire · lines: finite elements · circles: neural network · dashed: jumps between stable states</figcaption></figure>
+        <p data-reveal>Here are the center lines of all four cases, one on top of the other.</p>
+        <figure class="fig-card media" data-reveal><div style="padding:1rem;background:#fff"><img src="Figures/Elastic-Rods/curved-overlay.png" width="1820" height="1008" alt="Center lines from the neural network drawn over the finite element center lines for the pulled, overwound and unwound spring and the released wire, at four loads each" loading="lazy" decoding="async" style="width:100%;height:auto" /></div><figcaption>Springs and released wire · wide line: finite elements · thin line: neural network</figcaption></figure>
         <div class="tab-table err-table" data-reveal><table><caption>Neural network against FEA with natural curvature · radius 0.002 L · energy in EI/L</caption>
           <thead><tr><th>Case</th><th>Load</th><th>Energy<br />network / FEA</th><th>Error</th><th>Shape error</th></tr></thead>
           <tbody>
-            <tr><td>Spring, pulled</td><td>97% extended</td><td>805.55 / 802.94</td><td>0.32%</td><td>&lt; 0.01%</td></tr>
-            <tr><td>Spring, overwound</td><td>+3.00 turns</td><td>199.34 / 199.24</td><td>0.05%</td><td>&lt; 0.01%</td></tr>
+            <tr><td>Spring, pulled</td><td>end distance 0.37 L</td><td>24.37 / 24.29</td><td>0.33%</td><td>&lt; 0.01%</td></tr>
+            <tr><td>Spring, pulled</td><td>end distance 0.77 L</td><td>292.95 / 291.98</td><td>0.33%</td><td>&lt; 0.01%</td></tr>
+            <tr><td>Spring, pulled</td><td>end distance 0.97 L</td><td>805.55 / 802.94</td><td>0.32%</td><td>&lt; 0.01%</td></tr>
+            <tr><td>Spring, overwound</td><td>+3.00 turns</td><td>199.34 / 199.24</td><td>0.05%</td><td>0.01%</td></tr>
             <tr><td>Spring, overwound: buckled</td><td>+3.50 turns</td><td>261.16 / 261.02</td><td>0.06%</td><td>0.10%</td></tr>
             <tr class="hl"><td>Spring, overwound: loop</td><td>+3.75 turns</td><td>229.15 / 230.74</td><td>0.69%</td><td>0.40%</td></tr>
             <tr><td>Spring, unwound</td><td>−2.25 turns</td><td>117.87 / 117.80</td><td>0.05%</td><td>0.02%</td></tr>
-            <tr class="hl"><td>Spring, unwound: after the snap</td><td>−2.50 turns</td><td>43.05 / 42.38</td><td>1.6%</td><td>0.22%</td></tr>
+            <tr class="hl"><td>Spring, unwound: after the snap</td><td>−2.50 turns</td><td>43.05 / 42.38</td><td>1.6%</td><td>0.23%</td></tr>
             <tr><td>Curved wire: just buckled</td><td>1.2 EI K²</td><td>−692.03 / −692.10</td><td>0.01%</td><td>0.07%</td></tr>
             <tr><td>Curved wire: two helices</td><td>0.4 EI K²</td><td>−71.50 / −71.68</td><td>0.25%</td><td>0.02%</td></tr>
           </tbody>
@@ -208,11 +214,23 @@
         <p class="ref" data-reveal>The two solvers were run independently. At +3.75 turns the network reached its iteration limit and is close to, but not fully at, equilibrium. Past −2.5 turns, where strands stay in contact, only the finite element path was continued, to −4 turns.</p>
 
         <h2 data-reveal>Checks against theory</h2>
-        <p data-reveal>Two classical problems have reference solutions. For Euler buckling the network follows both branches of the bifurcation, and a slight natural curvature \( \kappa^0 \) smooths it out. For a clamped rod under combined twist and axial force the network finds the critical moment to within \( 5\times10^{-7} \) of the exact value. It also shows that twist destabilizes a rod even in tension, so compression is not needed for an instability.</p>
+        <p data-reveal>Two classical problems have reference solutions. For Euler buckling the network and the finite elements follow both branches of the bifurcation, and a slight natural curvature \( \kappa^0 \) smooths it out. For a clamped rod under combined twist and axial force the network finds the critical moment to within \( 5\times10^{-7} \) of the exact value, and the finite elements to within \( 5\times10^{-4} \). The curve also shows that twist destabilizes a rod even in tension, so compression is not needed for an instability.</p>
         <p data-reveal>The curved wire has a known limit too. Held straight by a tension \( T \), a wire with natural curvature \( K \) becomes unstable at</p>
         <div class="eq" data-reveal style="font-size:.92em">\[ T_c=\frac{(EI\,K)^2}{\mu J}-\frac{4\pi^2EI}{L^2} \tag{3} \]</div>
-        <p data-reveal>For the wire above, (3) gives 1.260 \( EI\,K^2 \). The finite element model loses stability at 1.263.</p>
-        <figure class="fig-card media" data-reveal><div style="padding:1rem;background:#fff"><img src="Figures/Elastic-Rods/buckling-map.png" width="1650" height="675" alt="Euler buckling diagram and critical twisting moment against axial force" loading="lazy" decoding="async" style="width:100%;height:auto" /></div><figcaption>Euler buckling, and the critical twisting moment of a clamped rod</figcaption></figure>
+        <p data-reveal>For the wire above, (3) gives 1.260 \( EI\,K^2 \). The network loses stability at 1.257 and the finite element model at 1.263.</p>
+        <figure class="fig-card media" data-reveal><div style="padding:1rem;background:#fff"><img src="Figures/Elastic-Rods/buckling-map.png" width="1650" height="675" alt="Euler buckling diagram and critical twisting moment against axial force" loading="lazy" decoding="async" style="width:100%;height:auto" /></div><figcaption>Euler buckling, and the critical twisting moment of a clamped rod · lines: reference solutions · circles: neural network · squares: finite elements</figcaption></figure>
+        <div class="tab-table err-table" data-reveal><table><caption>Critical loads · theory, neural network and finite elements</caption>
+          <thead><tr><th>Case</th><th>Quantity</th><th>Theory</th><th>Network</th><th>FEA</th></tr></thead>
+          <tbody>
+            <tr><td>Euler buckling at 1.2 P<sub>cr</sub></td><td>mid-span deflection, L</td><td>0.3244</td><td>0.3244</td><td>0.3244</td></tr>
+            <tr><td>Clamped rod, no axial force</td><td>twisting moment, EI/L</td><td>8.9868</td><td>8.9868</td><td>8.9868</td></tr>
+            <tr><td>Clamped rod, tension 50 EI/L²</td><td>twisting moment, EI/L</td><td>15.6189</td><td>15.6189</td><td>15.6186</td></tr>
+            <tr><td>Ring</td><td>end twist, turns</td><td>2.2517</td><td>2.2515</td><td>2.2502</td></tr>
+            <tr><td>Wire, tension 40 EI/L²</td><td>end twist, turns</td><td>2.9745</td><td>2.9748</td><td>2.9737</td></tr>
+            <tr><td>Curved wire</td><td>tension, EI K²</td><td>1.260</td><td>1.257</td><td>1.263</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ref" data-reveal>For the ring and the two wires, the critical load of each method is where the lowest eigenvalue of its own Hessian changes sign. The Euler and clamped-rod checks use a thicker rod, radius 0.02 L.</p>
 
         <h2 data-reveal>What this does and does not claim</h2>
         <ul class="plain-list" data-reveal>

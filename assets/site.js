@@ -2025,6 +2025,26 @@
       if (fig) fig.appendChild(btn);
       return;
     }
+    if (img.hasAttribute("data-from-start") && window.fetch && window.URL) {
+      // these animations tell a story: fetch near the viewport, start at the first
+      // frame once the figure is in view, and start over when it comes back
+      var poster = img.src, url = img.getAttribute("data-gif"), blob = null, seen = false, live = null;
+      var stop = function () { if (live) { img.src = poster; URL.revokeObjectURL(live); live = null; } };
+      var start = function () { if (blob && seen && !live) { live = URL.createObjectURL(blob); img.src = live; } };
+      new IntersectionObserver(function (en, obs) {
+        if (!en[0].isIntersecting) return;
+        obs.disconnect();
+        fetch(url).then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+          .then(function (b) { blob = b; start(); }).catch(function () { img.src = url; });
+      }, { rootMargin: "500px 0px" }).observe(img);
+      new IntersectionObserver(function (en) {
+        en.forEach(function (e) {
+          if (e.intersectionRatio >= 0.35) { seen = true; start(); }
+          else if (!e.isIntersecting) { seen = false; stop(); }
+        });
+      }, { threshold: [0, 0.35] }).observe(img);
+      return;
+    }
     new IntersectionObserver(function (en, obs) {
       if (en[0].isIntersecting) { play(); obs.disconnect(); }
     }, { rootMargin: "300px 0px" }).observe(img);

@@ -126,20 +126,20 @@
         </ol>
         <p data-reveal>The wire does not return along the path it came. Between 1.125 and 3.75 turns it has two stable shapes at the same twist, and which one appears depends on whether the twist is rising or falling. The two methods were run separately, and all four snaps occur at the same load steps in both.</p>
         <figure class="fig-card media" data-reveal><div style="padding:1rem;background:#fff"><img src="Figures/Elastic-Rods/multi-paths.png" width="1860" height="735" alt="Twisting moment and energy against end twist for the wire with four snaps, data-free physics AI model and finite elements" loading="lazy" decoding="async" style="width:100%;height:auto" /></div><figcaption>Twisting moment and energy · lines: finite elements · circles: Data-Free Physics AI model · dashed: snaps</figcaption></figure>
-        <div class="tab-table err-table" data-reveal><table class="tight"><caption>Data-Free Physics AI model against FEA · one wire, four snaps · radius 0.002 L · energy and moment in EI/L</caption>
-          <thead><tr><th>Direction</th><th>Turns</th><th>Shape</th><th>Energy<br />network / FEA</th><th>Error</th><th>Moment<br />network / FEA</th><th>Error</th><th>Shape error</th></tr></thead>
+        <div class="tab-table err-table" data-reveal><table class="tight"><caption>Data-Free Physics AI model against FEA · radius 0.002 L · units of EI/L</caption>
+          <thead><tr><th>Turns</th><th>Shape</th><th>Energy<br />network / FEA</th><th>Error</th><th>Moment<br />network / FEA</th><th>Error</th><th>Shape error</th></tr></thead>
           <tbody>
-            <tr><td>twisting</td><td>1</td><td>arch</td><td>22.24 / 22.24</td><td>&lt; 0.01%</td><td>3.44 / 3.44</td><td>&lt; 0.01%</td><td>&lt; 0.01%</td></tr>
-            <tr><td>twisting</td><td>3.125</td><td>arch</td><td>131.45 / 131.45</td><td>&lt; 0.01%</td><td>12.76 / 12.76</td><td>0.01%</td><td>&lt; 0.01%</td></tr>
-            <tr class="hl"><td>twisting</td><td>3.25</td><td>loop, after the snap</td><td>128.36 / 128.33</td><td>0.02%</td><td>10.37 / 10.37</td><td>&lt; 0.01%</td><td>0.07%</td></tr>
-            <tr class="hl"><td>twisting</td><td>3.875</td><td>supercoil, after the snap</td><td>156.47 / 156.27</td><td>0.13%</td><td>6.89 / 6.86</td><td>0.34%</td><td>0.01%</td></tr>
-            <tr><td>twisting</td><td>4</td><td>supercoil</td><td>161.96 / 161.74</td><td>0.14%</td><td>7.09 / 7.07</td><td>0.39%</td><td>0.02%</td></tr>
-            <tr><td>twisting</td><td>6</td><td>supercoil</td><td>274.83 / 274.06</td><td>0.28%</td><td>11.03 / 10.96</td><td>0.57%</td><td>0.02%</td></tr>
-            <tr><td>untwisting</td><td>3</td><td>supercoil</td><td>122.43 / 122.34</td><td>0.07%</td><td>5.41 / 5.40</td><td>0.22%</td><td>0.07%</td></tr>
-            <tr class="hl"><td>untwisting</td><td>2.875</td><td>loop, after the snap</td><td>105.81 / 105.79</td><td>0.02%</td><td>8.75 / 8.75</td><td>0.02%</td><td>0.21%</td></tr>
-            <tr><td>untwisting</td><td>1.125</td><td>loop</td><td>53.59 / 53.58</td><td>0.01%</td><td>0.68 / 0.68</td><td>0.01%</td><td>0.06%</td></tr>
-            <tr class="hl"><td>untwisting</td><td>1</td><td>arch, after the snap</td><td>22.24 / 22.24</td><td>&lt; 0.01%</td><td>3.44 / 3.44</td><td>&lt; 0.01%</td><td>&lt; 0.01%</td></tr>
-            <tr class="hl"><td colspan="3">largest error, all 29 common loads</td><td></td><td><strong>0.28%</strong></td><td></td><td><strong>0.57%</strong></td><td><strong>0.21%</strong></td></tr>
+            <tr><td>up to 1</td><td>arch</td><td>22.24 / 22.24</td><td>&lt; 0.01%</td><td>3.44 / 3.44</td><td>&lt; 0.01%</td><td>&lt; 0.01%</td></tr>
+            <tr><td>up to 3.125</td><td>arch</td><td>131.45 / 131.45</td><td>&lt; 0.01%</td><td>12.76 / 12.76</td><td>0.01%</td><td>&lt; 0.01%</td></tr>
+            <tr class="hl"><td>up to 3.25</td><td>loop · snap</td><td>128.36 / 128.33</td><td>0.02%</td><td>10.37 / 10.37</td><td>&lt; 0.01%</td><td>0.07%</td></tr>
+            <tr class="hl"><td>up to 3.875</td><td>supercoil · snap</td><td>156.47 / 156.27</td><td>0.13%</td><td>6.89 / 6.86</td><td>0.34%</td><td>0.01%</td></tr>
+            <tr><td>up to 4</td><td>supercoil</td><td>161.96 / 161.74</td><td>0.14%</td><td>7.09 / 7.07</td><td>0.39%</td><td>0.02%</td></tr>
+            <tr><td>up to 6</td><td>supercoil</td><td>274.83 / 274.06</td><td>0.28%</td><td>11.03 / 10.96</td><td>0.57%</td><td>0.02%</td></tr>
+            <tr><td>back to 3</td><td>supercoil</td><td>122.43 / 122.34</td><td>0.07%</td><td>5.41 / 5.40</td><td>0.22%</td><td>0.07%</td></tr>
+            <tr class="hl"><td>back to 2.875</td><td>loop · snap</td><td>105.81 / 105.79</td><td>0.02%</td><td>8.75 / 8.75</td><td>0.02%</td><td>0.21%</td></tr>
+            <tr><td>back to 1.125</td><td>loop</td><td>53.59 / 53.58</td><td>0.01%</td><td>0.68 / 0.68</td><td>0.01%</td><td>0.06%</td></tr>
+            <tr class="hl"><td>back to 1</td><td>arch · snap</td><td>22.24 / 22.24</td><td>&lt; 0.01%</td><td>3.44 / 3.44</td><td>&lt; 0.01%</td><td>&lt; 0.01%</td></tr>
+            <tr class="hl"><td colspan="2">largest, 29 loads</td><td></td><td><strong>0.28%</strong></td><td></td><td><strong>0.57%</strong></td><td><strong>0.21%</strong></td></tr>
           </tbody>
         </table></div>
 
@@ -169,7 +169,7 @@
         <p data-reveal>Stretched rubber filaments show the same two shapes when twisted (<a href="https://doi.org/10.1103/PhysRevLett.95.057801" target="_blank" rel="noopener">Ghatak and Mahadevan, 2005</a>), and later simulations connect the solenoid to coiled-fiber artificial muscles (<a href="https://doi.org/10.1103/PhysRevLett.123.208003" target="_blank" rel="noopener">Charles, Gazzola and Mahadevan, 2019</a>).</p>
         <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/solenoid_compare-poster.jpg" data-from-start data-gif="Figures/Elastic-Rods/solenoid_compare.webp" width="1280" height="872" alt="A straight wire twisted under a weak pull folds into a supercoil, and under a strong pull winds into a solenoid, computed by a data-free physics AI model and by finite elements" loading="lazy" decoding="async" /><figcaption>Weak pull (left) and strong pull (right), from zero twist · Data-Free Physics AI model (top) and finite elements (bottom) · color: out-of-plane displacement; the line on the surface shows the twist</figcaption></figure>
         <p data-reveal>The network and the finite elements were run separately on this wire. Both leave the straight state at the same load step and settle in the same supercoil and the same solenoid. The one exception is a tension of 0.6 just after buckling, at 13.4 turns, where they stop in two different solenoids 0.3% apart in energy.</p>
-        <div class="tab-table err-table" data-reveal><table class="tight"><caption>Data-Free Physics AI model against FEA · radius 0.025 L · tension in EI/a² · energy in EI/L</caption>
+        <div class="tab-table err-table" data-reveal><table class="tight"><caption>Data-Free Physics AI model against FEA · tension in EI/a², energy in EI/L</caption>
           <thead><tr><th>State</th><th>Tension</th><th>Turns</th><th>Energy,<br />network</th><th>Energy,<br />FEA</th><th>Error</th><th>Writhe,<br />network</th><th>Writhe,<br />FEA</th><th>Shape error</th></tr></thead>
           <tbody>
             <tr><td>Weak pull, straight</td><td>0.05</td><td>3.2</td><td>73.8</td><td>73.8</td><td>&lt;0.01%</td><td>–</td><td>–</td><td>&lt;0.01%</td></tr>
@@ -290,7 +290,7 @@
         <figure class="fig-card media" data-reveal><div style="padding:1rem;background:#fff"><img src="Figures/Elastic-Rods/spring-paths.png" width="1860" height="600" alt="Spring energy against end rotation, energy of the pulled spring, and end distance of the released wire" loading="lazy" decoding="async" style="width:100%;height:auto" /></div><figcaption>Load paths of the spring and the curved wire · lines: finite elements · circles: Data-Free Physics AI model · dashed: jumps between stable states</figcaption></figure>
         <p data-reveal>Here are the center lines of all four cases, one on top of the other.</p>
         <figure class="fig-card media" data-reveal><div style="padding:1rem;background:#fff"><img src="Figures/Elastic-Rods/curved-overlay.png" width="1820" height="1008" alt="Center lines from the data-free Physics AI model drawn over the finite element center lines for the pulled, overwound and unwound spring and the released wire, at four loads each" loading="lazy" decoding="async" style="width:100%;height:auto" /></div><figcaption>Springs and released wire · wide line: finite elements · thin line: Data-Free Physics AI model</figcaption></figure>
-        <div class="tab-table err-table" data-reveal><table><caption>Data-Free Physics AI model against FEA with natural curvature · radius 0.002 L · energy in EI/L</caption>
+        <div class="tab-table err-table" data-reveal><table><caption>Data-Free Physics AI model against FEA, natural curvature · units of EI/L</caption>
           <thead><tr><th>Case</th><th>Load</th><th>Energy<br />network / FEA</th><th>Error</th><th>Shape error</th></tr></thead>
           <tbody>
             <tr><td>Spring, pulled</td><td>end distance 0.37 L</td><td>24.37 / 24.29</td><td>0.33%</td><td>&lt; 0.01%</td></tr>

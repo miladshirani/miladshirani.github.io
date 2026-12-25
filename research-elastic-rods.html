@@ -98,7 +98,7 @@
             <div><dt>Problem</dt><dd>Instabilities of long, thin wires, rings and springs: buckling, snapping, self-contact and supercoiling.</dd></div>
             <div><dt>Method</dt><dd>The energy of a Cosserat rod, minimized by a Data-Free Physics AI model with no training data. Compared with finite elements that combine Newton–Raphson and dynamic relaxation.</dd></div>
             <div><dt>Physics &amp; math</dt><dd>Cosserat rod theory: a center line and a rotating triad of directors, with large rotations, stretching, bending, twist and self-contact. The unshearable constraint is satisfied exactly.</dd></div>
-            <div><dt>Result</dt><dd>Network and finite elements agree on the same equilibrium branch to 0.6% in energy, 1.3% in twisting moment and 0.2% of the length in shape, through two successive transitions of the ring.</dd></div>
+            <div><dt>Result</dt><dd>For the ring, the Data-Free Physics AI model and finite elements agree to 0.6% in energy, 1.5% in twisting moment and 0.2% of the length in shape, through two successive transitions of the ring.</dd></div>
           </dl>
         </div>
 
@@ -191,7 +191,7 @@
         <p class="ref" data-reveal>The wire here is thick, 20 diameters long, and stretches ten times less easily than a solid rod of the same radius, closer to a cable or a yarn. In the tightest coils the bend radius is about the wire radius, well outside the small-strain range of energy (1) for a solid rod. The live demo represents the wire by 140 straight segments and relaxes them with damped motion. At the 27 coiled states computed with finite elements its energy is within 1.4%.</p>
 
         <h2 data-reveal id="several">More than one supercoil</h2>
-        <p data-reveal>A long wire can carry several supercoils at once. Which number appears depends on how it is twisted. Twisted slowly, the first loop takes up the slack and relieves the rest of the wire, so only one supercoil grows. If the wire is held at a point in between, each free stretch throws its own loop, and the supercoils stay when the wire is let go.</p>
+        <p data-reveal>A long wire can carry several supercoils at once. Which number appears depends on how it is twisted. No supports between the ends are needed: length, tension and the speed of twisting decide. When a long wire under constant tension is twisted slowly, the first loop usually relieves the rest, and one supercoil grows. Twisted quickly, several loops start before the first one can do so, and they stay. The demo starts them in a repeatable way: hold points divide the wire while it is twisted, and are then removed.</p>
         <p data-reveal>Try it: choose how many points hold the wire, twist it, press <em>Let go</em>, and then untwist it slowly.</p>
         <div class="rod-toy" id="rodMany" data-reveal>
           <div class="rt-stage">
@@ -252,11 +252,11 @@
           <tbody>
             <tr><td>0.50</td><td>Circle, storing twist</td><td>Newton–Raphson</td><td>38.98 / 38.97</td><td>0.03%</td><td>5.44</td><td>0.00</td></tr>
             <tr><td>0.98</td><td>Circle, close to the limit</td><td>Newton–Raphson</td><td>93.67 / 93.63</td><td>0.04%</td><td>10.66</td><td>0.00</td></tr>
-            <tr class="hl"><td>1.02</td><td>Snap to a figure-eight</td><td>Dynamic relaxation</td><td>79.61 / 79.49</td><td>0.15%</td><td>4.77</td><td>1.31</td></tr>
-            <tr class="hl"><td>1.05</td><td>Second transition</td><td>Dynamic relaxation</td><td>80.80 / 80.65</td><td>0.18%</td><td>2.80</td><td>1.79</td></tr>
-            <tr><td>1.10</td><td>Supercoil</td><td>Newton–Raphson</td><td>82.81 / 82.65</td><td>0.19%</td><td>2.87</td><td>1.89</td></tr>
-            <tr class="hl"><td>1.50</td><td>Supercoil, contact changing</td><td>Dynamic relaxation</td><td>101.06 / 100.70</td><td>0.36%</td><td>3.52</td><td>2.65</td></tr>
-            <tr><td>1.90</td><td>Tighter supercoil</td><td>Newton–Raphson</td><td>123.37 / 122.70</td><td>0.54%</td><td>4.28</td><td>3.40</td></tr>
+            <tr class="hl"><td>1.02</td><td>Snap to a figure-eight</td><td>Dynamic relaxation</td><td>79.55 / 79.49</td><td>0.08%</td><td>4.78</td><td>1.31</td></tr>
+            <tr class="hl"><td>1.05</td><td>Second transition</td><td>Dynamic relaxation</td><td>80.82 / 80.66</td><td>0.21%</td><td>2.80</td><td>1.79</td></tr>
+            <tr><td>1.10</td><td>Supercoil</td><td>Newton–Raphson</td><td>82.84 / 82.66</td><td>0.22%</td><td>2.86</td><td>1.89</td></tr>
+            <tr><td>1.50</td><td>Supercoil</td><td>Newton–Raphson</td><td>101.11 / 100.73</td><td>0.38%</td><td>3.52</td><td>2.65</td></tr>
+            <tr class="hl"><td>1.90</td><td>Tighter supercoil</td><td>Dynamic relaxation</td><td>123.36 / 122.74</td><td>0.51%</td><td>4.28</td><td>3.40</td></tr>
           </tbody>
         </table></div>
         <p data-reveal>For the ring, the switch happened at the two physical transitions, and at five later loads where contact between the strands changed too quickly for Newton–Raphson to follow.</p>
@@ -273,14 +273,14 @@
           <tbody>
             <tr><td>Ring</td><td>0.50</td><td>38.98 / 38.97</td><td>0.03%</td><td>5.44 / 5.44</td><td>0.05%</td><td>0 / 0</td><td>–</td><td>&lt; 0.01%</td></tr>
             <tr><td>Ring</td><td>0.98</td><td>93.67 / 93.63</td><td>0.04%</td><td>10.66 / 10.66</td><td>0.05%</td><td>0 / 0</td><td>–</td><td>&lt; 0.01%</td></tr>
-            <tr><td>Ring</td><td>1.02</td><td>79.61 / 79.49</td><td>0.15%</td><td>4.82 / 4.77</td><td>1.2%</td><td>1.30 / 1.31</td><td>0.80%</td><td>0.16%</td></tr>
-            <tr><td>Ring</td><td>1.05</td><td>80.80 / 80.65</td><td>0.18%</td><td>2.81 / 2.80</td><td>0.5%</td><td>1.78 / 1.79</td><td>0.13%</td><td>0.15%</td></tr>
-            <tr><td>Ring</td><td>1.10</td><td>82.81 / 82.65</td><td>0.19%</td><td>2.88 / 2.87</td><td>0.5%</td><td>1.88 / 1.89</td><td>0.15%</td><td>0.16%</td></tr>
-            <tr><td>Ring</td><td>1.30</td><td>91.50 / 91.24</td><td>0.28%</td><td>3.19 / 3.18</td><td>0.5%</td><td>2.27 / 2.27</td><td>0.13%</td><td>0.16%</td></tr>
-            <tr><td>Ring</td><td>1.50</td><td>101.06 / 100.70</td><td>0.36%</td><td>3.54 / 3.52</td><td>0.7%</td><td>2.65 / 2.65</td><td>0.18%</td><td>0.16%</td></tr>
-            <tr><td>Ring</td><td>1.70</td><td>111.65 / 111.16</td><td>0.44%</td><td>3.92 / 3.88</td><td>1.0%</td><td>3.02 / 3.03</td><td>0.26%</td><td>0.16%</td></tr>
-            <tr><td>Ring</td><td>1.90</td><td>123.37 / 122.70</td><td>0.54%</td><td>4.33 / 4.28</td><td>1.3%</td><td>3.39 / 3.40</td><td>0.32%</td><td>0.16%</td></tr>
-            <tr class="hl"><td>Ring</td><td>&gt; 1</td><td>largest error</td><td><strong>0.54%</strong></td><td></td><td><strong>1.3%</strong></td><td></td><td><strong>0.80%</strong></td><td><strong>0.16%</strong></td></tr>
+            <tr><td>Ring</td><td>1.02</td><td>79.55 / 79.49</td><td>0.08%</td><td>4.81 / 4.78</td><td>0.77%</td><td>1.30 / 1.31</td><td>0.50%</td><td>0.06%</td></tr>
+            <tr><td>Ring</td><td>1.05</td><td>80.82 / 80.66</td><td>0.21%</td><td>2.82 / 2.80</td><td>0.84%</td><td>1.78 / 1.79</td><td>0.25%</td><td>0.10%</td></tr>
+            <tr><td>Ring</td><td>1.10</td><td>82.84 / 82.66</td><td>0.22%</td><td>2.89 / 2.86</td><td>1.04%</td><td>1.88 / 1.89</td><td>0.31%</td><td>0.19%</td></tr>
+            <tr><td>Ring</td><td>1.30</td><td>91.54 / 91.25</td><td>0.32%</td><td>3.22 / 3.18</td><td>1.06%</td><td>2.26 / 2.27</td><td>0.29%</td><td>0.19%</td></tr>
+            <tr><td>Ring</td><td>1.50</td><td>101.11 / 100.73</td><td>0.38%</td><td>3.56 / 3.52</td><td>1.15%</td><td>2.64 / 2.65</td><td>0.30%</td><td>0.20%</td></tr>
+            <tr><td>Ring</td><td>1.70</td><td>111.68 / 111.19</td><td>0.44%</td><td>3.94 / 3.88</td><td>1.40%</td><td>3.02 / 3.03</td><td>0.36%</td><td>0.03%</td></tr>
+            <tr><td>Ring</td><td>1.90</td><td>123.36 / 122.74</td><td>0.51%</td><td>4.34 / 4.28</td><td>1.50%</td><td>3.39 / 3.40</td><td>0.37%</td><td>0.06%</td></tr>
+            <tr class="hl"><td>Ring</td><td>&gt; 1</td><td>largest error</td><td><strong>0.51%</strong></td><td></td><td><strong>1.50%</strong></td><td></td><td><strong>0.50%</strong></td><td><strong>0.20%</strong></td></tr>
             <tr><td>Wire</td><td>0.40</td><td>−18.51 / −18.51</td><td>&lt; 0.01%</td><td>5.75 / 5.75</td><td>&lt; 0.01%</td><td>0 / 0</td><td>–</td><td>&lt; 0.01%</td></tr>
             <tr><td>Wire</td><td>0.95</td><td>81.24 / 81.24</td><td>&lt; 0.01%</td><td>13.66 / 13.66</td><td>&lt; 0.01%</td><td>0 / 0</td><td>–</td><td>&lt; 0.01%</td></tr>
             <tr><td>Wire</td><td>1.02</td><td>47.74 / 47.60</td><td>0.31%</td><td>2.57 / 2.54</td><td>0.85%</td><td>2.51 / 2.51</td><td>0.19%</td><td>0.09%</td></tr>
@@ -293,7 +293,7 @@
         </table></div>
         <p class="ref" data-reveal>Errors are relative to the finite element value and computed before rounding. Energies include the contact penalty. The shape error is the root-mean-square distance between the two center lines after removing the rigid motion, divided by the length. The two methods were run independently, each from zero twist. Doubling the finite element mesh changed the energy of the ring by less than 0.01% at 1.05 Φ<sub>c</sub>, the load where this was checked.</p>
         <figure class="fig-card media" data-reveal><div style="padding:1rem;background:#fff"><img src="Figures/Elastic-Rods/nn-vs-fea.png" width="1650" height="1110" alt="Writhe and twisting moment against end twist for the ring and the wire, Data-Free Physics AI model and finite elements" loading="lazy" decoding="async" style="width:100%;height:auto" /></div><figcaption>Writhe and twisting moment · squares mark the ring loads that needed dynamic relaxation</figcaption></figure>
-        <p class="ref" data-reveal id="correction"><strong>Correction, December 2026.</strong> An earlier version of this page reported two different stable supercoils of the wire at the same twist. That was an artifact. Self-contact had been checked at points half a wire radius or more apart. Where a wire crosses itself, the strands touch over less than one radius, so single pairs of points could lock and hold the crossing in place. With points 0.2 radii apart, both methods reach the same supercoil. The wire results on this page use the finer sampling. The springs were recomputed the same way. The ring is being recomputed.</p>
+        <p class="ref" data-reveal id="correction"><strong>Correction, December 2026.</strong> An earlier version of this page reported two different stable supercoils of the wire at the same twist. That was an artifact. Self-contact had been checked at points half a wire radius or more apart. Where a wire crosses itself, the strands touch over less than one radius, so single pairs of points could lock and hold the crossing in place. With points 0.2 radii apart, both methods reach the same supercoil. The wire, ring and spring results on this page all use the finer sampling.</p>
         <p data-reveal>The network is not the faster solver here. On one CPU core the finite element path of the ring took about two minutes and the AI model about 26. What the AI model offers is a smooth description of the shape, exact enforcement of the kinematic constraint, and an energy that can be differentiated with respect to anything it contains.</p>
 
         <h2 data-reveal>Springs and naturally curved wires</h2>

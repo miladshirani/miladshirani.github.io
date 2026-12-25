@@ -215,7 +215,7 @@ window.SITE = {
         problem: "Instabilities of long, thin wires, rings and springs, from the first buckle to self-contact and supercoiling.",
         method: "The energy of a Cosserat rod, minimized by a Data-Free Physics AI model with exact director kinematics; no training data. Finite elements with Newton–Raphson and dynamic relaxation as reference.",
         physics: "Cosserat rod theory with large rotations: center line and directors, stretching, bending, twist and self-contact.",
-        result: "The Data-Free Physics AI model and finite elements agree on the same branch to 0.6% in energy, 1.3% in moment and 0.2% of the length in shape."
+        result: "The Data-Free Physics AI model and finite elements agree to 0.6% in energy, 1.5% in moment and 0.2% of the length in shape."
       },
       summary: "Data-Free Physics AI models trained on energy alone, then checked against finite elements through buckling, snapping and self-contact." },
     { title: "Physics Enforced Operator Learning", href: "research-physics-enforced-operator-learning.html",

@@ -68,6 +68,8 @@
     .rt-reads { display: grid; grid-template-columns: repeat(4, auto); gap: .6rem 1rem; margin-top: 1.1rem; }
     .rt-read { font-size: .74rem; line-height: 1.3; color: #a9b3cb; } .rt-read b { display: block; font: 500 1.05rem var(--font-m); color: #fff; font-variant-numeric: tabular-nums; }
     .rt-map { display: block; width: 100%; height: 100%; min-height: 232px; cursor: crosshair; touch-action: none; }
+    .rod-toy .rt-lab { font-size: .92rem; margin: 0 0 .5rem; color: #e6eaf5; } .rt-seg { margin-bottom: 1.1rem; } .rt-seg button[aria-pressed=true] { background: #f0913f; border-color: #f0913f; color: #10131f; }
+    .rt-main { background: #223054 !important; } .rt-go button:disabled { opacity: .4; cursor: default; } .rt-plain { cursor: default; touch-action: auto; }
     .rt-none { display: none; padding: 1rem 1.25rem; } .rt-off .rt-none { display: block; } .rt-off .rt-stage, .rt-off .rt-panel { display: none; }
     @media (max-width: 760px) { .rt-panel { grid-template-columns: minmax(0, 1fr); padding: 1rem; gap: 1.2rem; } .rt-state { position: static; max-width: none; padding: .1rem 1rem .9rem; } .rt-name { font-size: 1.15rem; } .rt-say { min-height: 2.6em; } .rt-reads { grid-template-columns: repeat(4, auto); } }
     @media (max-width: 480px) { .rt-view { aspect-ratio: 3 / 2; } .rt-reads { grid-template-columns: repeat(2, auto); } }
@@ -188,6 +190,28 @@
         <figure class="fig-card media" data-reveal style="margin-top:2rem"><div style="padding:1rem;background:#fff"><img src="Figures/Elastic-Rods/solenoid-map.png" width="1628" height="1100" alt="Map of straight, supercoil, mixed and solenoid states against twist and tension, with finite element and Data-Free Physics AI model states marked" loading="lazy" decoding="async" /></div><figcaption>Map of shapes · colors: fast solver · open markers: finite elements · filled markers: Data-Free Physics AI model</figcaption></figure>
         <p class="ref" data-reveal>The wire here is thick, 20 diameters long, and stretches ten times less easily than a solid rod of the same radius, closer to a cable or a yarn. In the tightest coils the bend radius is about the wire radius, well outside the small-strain range of energy (1) for a solid rod. The live demo represents the wire by 140 straight segments and relaxes them with damped motion. At the 27 coiled states computed with finite elements its energy is within 1.4%.</p>
 
+        <h2 data-reveal id="several">More than one supercoil</h2>
+        <p data-reveal>A long wire can carry several supercoils at once. Which number appears depends on how it is twisted. Twisted slowly, the first loop takes up the slack and relieves the rest of the wire, so only one supercoil grows. If the wire is held at a point in between, each free stretch throws its own loop, and the supercoils stay when the wire is let go.</p>
+        <p data-reveal>Try it: choose how many points hold the wire, twist it, press <em>Let go</em>, and then untwist it slowly.</p>
+        <div class="rod-toy" id="rodMany" data-reveal>
+          <div class="rt-stage">
+            <canvas class="rt-view" role="img" aria-label="Live three-dimensional view of a long wire that is held at points along its length, twisted, and let go"></canvas>
+            <div class="rt-state" aria-live="polite"><strong class="rt-name">Slack wire</strong><span class="rt-say">Held at one point, so each free stretch acts as a wire of its own.</span></div>
+          </div>
+          <div class="rt-panel">
+            <div class="rt-controls">
+              <p class="rt-lab" id="rmBays">Start with the wire held at</p>
+              <div class="rt-go rt-seg" role="group" aria-labelledby="rmBays"><button type="button" data-bays="1" aria-pressed="false">No point</button><button type="button" data-bays="2" aria-pressed="true">One point</button><button type="button" data-bays="3" aria-pressed="false">Two points</button></div>
+              <label for="rmTwist"><span>Twist of the right end</span><output id="rmTwistOut" for="rmTwist">0.0 turns</output></label>
+              <input type="range" id="rmTwist" min="0" max="20" step="0.1" value="0" />
+              <div class="rt-go"><button type="button" id="rmGo" class="rt-main">Let go</button></div>
+              <div class="rt-reads"><span class="rt-read"><b>0.0</b>turns applied</span><span class="rt-read"><b>0</b>loops or supercoils</span><span class="rt-read"><b>0</b>moment, <i>EI/L</i></span><span class="rt-read"><b>0.0</b>turns held by coiling</span></div>
+            </div>
+            <canvas class="rt-map rt-plain" role="img" aria-label="Energy of the wire above the state with one supercoil, against twist, for two and three supercoils. A dot marks the wire shown."></canvas>
+          </div>
+          <p class="rt-none">This demo needs WebGL, which is not available in this browser.</p>
+        </div>
+        <p class="ref" data-reveal>Like the first demo, this one uses the lighter solver. The wire is 62 diameters long and its ends are held 0.6 \( L \) apart.</p>
         <h2 data-reveal>A thin ring</h2>
         <p data-reveal>Cut a ring, twist one end, and glue it back. Below the critical twist it remains a perfect circle. Above it the ring snaps into a figure-eight. A little more twist, between 1.02 and 1.05 \( \Phi_c \), brings a second transition: the two strands start to wind around each other, and each further turn adds to the supercoil. The same competition between twist and bending shapes telephone cords, marine cables and closed loops of DNA.</p>
         <figure class="fig-card media" data-reveal><img src="Figures/Elastic-Rods/ring_compare-poster.jpg" data-from-start data-gif="Figures/Elastic-Rods/ring_compare.webp" width="1280" height="724" alt="The twisted ring computed by a data-free physics AI model and by finite elements, side by side" loading="lazy" decoding="async" /><figcaption>Thin ring · Data-Free Physics AI model (left) and finite elements (right) at the same twist · color: out-of-plane displacement; the line on the surface shows the twist</figcaption></figure>

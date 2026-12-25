@@ -207,17 +207,17 @@ window.SITE = {
     // result: "PI-GCN: 0.24% displacement and 0.73% concentration error. PI-EPD-GNN: 0.14% displacement and 0.011% temperature error."
     // },
     // summary: "Graph neural networks that solve coupled multiphysics problems by minimizing the finite-element weak-form residual, with no labeled solution data." },
-    { title: "Twist, Snap, Supercoil: Elastic Rods", href: "research-elastic-rods.html",
+    { title: "Data-Free Physics AI for Instabilities of Cosserat Elastic Rods", href: "research-elastic-rods.html",
       cats: ["physics-ai"], year: "2026", featured: true,
       status: { kind: "ongoing", label: "Ongoing" },
       why: "Thin wires and rings buckle, loop and supercoil when twisted. Simulating it takes exact rotations, self-contact and a solver that survives the instability.",
       struct: {
-        problem: "Torsional instabilities of long, thin wires and rings, from the first buckle to self-contact and supercoiling.",
+        problem: "Instabilities of long, thin wires, rings and springs, from the first buckle to self-contact and supercoiling.",
         method: "The energy of a Cosserat rod, minimized by a small neural network with exact director kinematics; no training data. Finite elements with Newton–Raphson and dynamic relaxation as reference.",
         physics: "Cosserat rod theory with large rotations: center line and directors, stretching, bending, twist and self-contact.",
         result: "Network and finite elements agree on the same branch to 0.6% in energy, 1.3% in moment and 0.2% of the length in shape."
       },
-      summary: "Snapping and supercoiling of thin wires and rings, computed with neural networks from a Cosserat rod energy and compared with finite elements." },
+      summary: "Neural networks trained on energy alone, then checked against finite elements through buckling, snapping and self-contact." },
     { title: "Physics Enforced Operator Learning", href: "research-physics-enforced-operator-learning.html",
       cats: ["physics-ai"], year: "2026", featured: true, inFeatures: true,
       status: { kind: "ongoing", label: "Preprint · in progress" },

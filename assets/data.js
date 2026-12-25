@@ -208,7 +208,7 @@ window.SITE = {
     // },
     // summary: "Graph neural networks that solve coupled multiphysics problems by minimizing the finite-element weak-form residual, with no labeled solution data." },
     { title: "Twist, Snap, Supercoil: Elastic Rods", href: "research-elastic-rods.html",
-      cats: ["physics-ai", "theoretical-mechanics", "computational-mechanics"], year: "2026", featured: true,
+      cats: ["physics-ai"], year: "2026", featured: true,
       status: { kind: "ongoing", label: "Ongoing" },
       why: "Thin wires and rings buckle, loop and supercoil when twisted. Simulating it takes exact rotations, self-contact and a solver that survives the instability.",
       struct: {

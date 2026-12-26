@@ -180,17 +180,16 @@
   new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) { if (first && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) set({ turns: 6, tt: 0.05 }); first = false; wake(); } }, { threshold: 0.35 }).observe(cv);
   box._rod = rod; box._set = set; box._sim = function (steps) { var c = false; for (var k = 0; k < steps && !c; k += 420) c = physics(1e9, 420); turnView(true); snapView = true; draw(); report(); chart(); return k; };
 })();
-/* Several supercoils in one wire: a longer wire with its ends at a fixed distance, held at zero, one or two points while it is twisted, then let go.  Same live solver as the first demo (rodcore.js). */
+/* Several supercoils in one wire, held only at its two ends: choose how long the wire is, pull it with a constant tension and twist it.  Same live solver as the first demo (rodcore.js). */
 (function () {
   "use strict";
   var box = document.getElementById("rodMany"); if (!box) return;
-  var N = 360, TAU = 2 * Math.PI, Z1 = 0.6, $ = function (s) { return box.querySelector(s); };
-  var cv = $(".rt-view"), map = $(".rt-map"), sTw = $("#rmTwist"), oTw = $("#rmTwistOut"), go = $("#rmGo"), name = $(".rt-name"), say = $(".rt-say"), rd = box.querySelectorAll(".rt-read b"), pick = box.querySelectorAll("[data-bays]");
+  var N = 300, TAU = 2 * Math.PI, $ = function (s) { return box.querySelector(s); };
+  var cv = $(".rt-view"), map = $(".rt-map"), sTw = $("#rmTwist"), oTw = $("#rmTwistOut"), sTe = $("#rmTension"), oTe = $("#rmTensionOut"), go = $("#rmGo"), name = $(".rt-name"), say = $(".rt-say"), rd = box.querySelectorAll(".rt-read b"), pick = box.querySelectorAll("[data-wire]");
   var gl = cv.getContext("webgl", { antialias: true, alpha: false }); if (!gl) { box.classList.add("rt-off"); return; }
-  var rod = new window.Rod(N, { a: 0.008 }), a = rod.a, want = 0, bays = 2, held = true, count = 0, live = true, seen = false, view = 0, viewSet = false, cam = [0, 0.8], snapView = true, quiet = 0;
-  /* energy of the wire with one supercoil at 0, 1, ... 20 turns, and how much more it has with two and with three (same solver, EI/L) */
-  var ONE = [45.2, 39.8, 56.3, 104.1, 159.6, 233.0, 327.8, 445.6, 587.8, 755.2, 948.7, 1168.9, 1416.3, 1691.2, 1994.0, 2324.9, 2684.2, 3072.0, 3488.5, 3934.0, 4408.5], TWO = [[4, 69.0], [5, 75.1], [6, 88.5], [7, 106.0], [8, 118.5], [9, 121.3], [10, 122.8], [11, 123.2], [12, 122.7], [13, 121.5], [14, 119.5], [15, 117.0], [16, 114.0], [17, 110.5], [18, 106.7], [19, 102.3], [20, 97.7]], THREE = [[6, 192.3], [7, 191.5], [8, 195.5], [9, 203.4], [10, 218.2], [11, 220.1], [12, 220.2], [13, 218.9], [14, 238.3], [15, 234.1], [16, 228.1], [17, 221.3], [18, 213.6], [19, 205.1], [20, 196.0]];
-  function one(t) { t = Math.max(0, Math.min(19.999, t)); var i = Math.floor(t); return ONE[i] + (t - i) * (ONE[i + 1] - ONE[i]); }
+  /* wires by radius / length, and how many supercoils form when the twist grows from zero at constant tension (tensions TG across, turns PG upward) */
+  var WIRE = [0.008, 0.005, 0.003], TG = [200, 500, 900, 1400, 2000, 2700], PG = [7, 9, 11, 13, 15, 17, 19, 21, 23], MAP = [[[1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1]],[[1,1,1,2,1,1,2,2,2],[1,1,1,2,1,1,1,1,1],[1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1]],[[1,1,2,2,2,2,2,2,2],[1,1,1,2,2,2,2,2,2],[1,1,1,1,2,2,2,2,2],[1,1,1,1,1,2,2,2,2],[1,1,1,1,1,1,1,2,2],[1,1,1,1,1,1,1,1,2]]];
+  var which = 2, rod = new window.Rod(N, { a: WIRE[which] }), a = rod.a, want = { turns: 0, T: 1400 }, count = 0, live = true, seen = false, view = 0, viewSet = false, cam = [0, 1.2], snapView = true, quiet = 0, tick = 0, born = false;
 
   /* ---------- drawing ---------- */
   var VS = "attribute vec3 p,n;attribute vec3 q;uniform vec4 cam;varying vec3 vn;varying vec3 vq;varying float u;void main(){vn=n;vq=q;u=p.z;gl_Position=vec4((p.x-cam.x)*cam.z,(p.y-cam.y)*cam.w,-p.z*1.6,1.);}";
@@ -202,9 +201,9 @@
   if (!gl.getExtension("OES_standard_derivatives")) FS = FS.replace("fwidth(ang)", ".03"); else FS = "#extension GL_OES_standard_derivatives : enable\n" + FS;
   function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; }
   var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
-  var FINE = 2, RING = 16, NR = N * FINE + 1, GR = 5, SL = 2, rows = NR + 2 * GR + SL * 4, V = new Float32Array(rows * (RING + 1) * 9), ix = [], i, j;
+  var FINE = 2, RING = 16, NR = N * FINE + 1, GR = 5, rows = NR + 2 * GR, V = new Float32Array(rows * (RING + 1) * 9), ix = [], i, j;
   function quads(r0, r1) { for (var r = r0; r < r1; r++) for (var k = 0; k < RING; k++) { var A = r * (RING + 1) + k, B = A + RING + 1; ix.push(A, B, A + 1, A + 1, B, B + 1); } }
-  quads(0, NR - 1); quads(NR, NR + GR - 1); quads(NR + GR, NR + 2 * GR - 1); for (i = 0; i < SL; i++) quads(NR + 2 * GR + 4 * i, NR + 2 * GR + 4 * i + 3);
+  quads(0, NR - 1); quads(NR, NR + GR - 1); quads(NR + GR, NR + 2 * GR - 1);
   var vb = gl.createBuffer(), ib = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, V.byteLength, gl.DYNAMIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
   [["p", 0], ["n", 12], ["q", 24]].forEach(function (t) { var l = gl.getAttribLocation(pr, t[0]); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 36, t[1]); });
   var uCam = gl.getUniformLocation(pr, "cam"), uR = gl.getUniformLocation(pr, "rng"); gl.enable(gl.DEPTH_TEST); gl.clearColor(8 / 255, 13 / 255, 26 / 255, 1);
@@ -231,77 +230,78 @@
     /* grips: two short shafts, the right one turns with the applied twist */
     var pr0 = [[0.055, 0], [0.055, 1.75], [0.05, 1.9], [0.004, 1.9], [0, 1.0]];
     for (i = 0; i < GR; i++) { var P = rod.Phi + 1.57; ring(NR + i, 0, 0, z0 - pr0[i][0], 0, 1, 0, -1, 0, 0, a * pr0[i][1], 1); ring(NR + GR + i, 0, 0, -z0 + pr0[i][0], Math.cos(P), Math.sin(P), 0, -Math.sin(P), Math.cos(P), 0, a * pr0[i][1], 1); }
-    /* sleeves: where the wire is held.  They keep it on the axis and let it turn */
-    for (i = 0; i < SL; i++) { var on = held && i < bays - 1, q0 = on ? 3 * Math.round((i + 1) * N / bays) : 0, zc = on ? rod.x[q0 + 2] + z0 : 0, sw = [[-0.012, 1.05], [-0.012, 2.0], [0.012, 2.0], [0.012, 1.05]]; for (k = 0; k < 4; k++) ring(NR + 2 * GR + 4 * i + k, 0, 0, on ? zc + sw[k][0] : 9, 0, 1, 0, -1, 0, 0, on ? a * sw[k][1] : 0, 1); }
   }
+
   function draw() {
     var r = Math.min(2, window.devicePixelRatio || 1), W = Math.round(cv.clientWidth * r), H = Math.round(cv.clientHeight * r); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     mesh(); gl.viewport(0, 0, W, H); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, V); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    var need = rod.lateral() + 0.13, w = Math.max(0.76, need * W / H), y = -Math.max(0, w * H / W / 2 - 0.075), q = snapView ? 1 : 0.06; cam[0] += q * (y - cam[0]); cam[1] += q * (w - cam[1]); snapView = false;      /* axis near the top, room for the coils below */
-    var sx = 2 / cam[1]; gl.uniform4f(uCam, 0, cam[0], sx, sx * W / H); gl.uniform1f(uR, 0.05); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0);
+    /* the camera keeps every point of the wire in the picture */
+    var lo = 9, hi = -9, ym = 9, yM = -9, i; for (i = 0; i < NR; i++) { var z = CX[3 * i + 2], y = CX[3 * i]; if (z < lo) lo = z; if (z > hi) hi = z; if (y < ym) ym = y; if (y > yM) yM = y; }
+    var w = Math.max(0.42, 1.16 * Math.max(hi - lo, 0) + 0.06, (yM - ym + 0.05) * 1.5 * W / H), q = snapView ? 1 : 0.05, cy = (ym + yM) / 2 - 0.11 * w * H / W, cx = (lo + hi) / 2; cam[0] += q * (cy - cam[0]); cam[1] += q * (w - cam[1]); cam[2] = (cam[2] || 0) + q * (cx - (cam[2] || 0)); snapView = false;
+    var sx = 2 / cam[1]; gl.uniform4f(uCam, cam[2], cam[0], sx, sx * W / H); gl.uniform1f(uR, 0.08); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0);
   }
 
-  /* ---------- the slack wire is laid in one wave per free stretch, and held on the axis between them ---------- */
-  function J0(x) { var s = 0; for (var i = 0; i < 400; i++) s += Math.cos(x * Math.sin(Math.PI * (i + 0.5) / 400)); return s / 400; }
-  function lay() {
-    var lo = 0, hi = 2.4, c, i, k, x = rod.x, n = N, X = 0, Z = 0; for (i = 0; i < 40; i++) { c = (lo + hi) / 2; if (J0(c) > Z1) lo = c; else hi = c; }
-    x.fill(0); rod.v.fill(0); for (i = 0; i < n; i++) { for (k = 0; k < 10; k++) { var q = lo * Math.sin(TAU * bays * (i + (k + 0.5) / 10) / n); X += Math.sin(q) / n / 10; Z += Math.cos(q) / n / 10; } x[3 * i + 3] = X; x[3 * i + 4] = 0.02 * a * Math.sin(5 * Math.PI * (i + 1) / n) * Math.sin(Math.PI * (i + 1) / n); x[3 * i + 5] = Z; }
-    x[3] = x[4] = x[3 * n] = x[3 * n + 1] = x[3 * n - 3] = x[3 * n - 2] = 0; rod.hold = true; rod.T = 0; rod.Phi = 0; rod.psi = 0; rod.age = 1e9; rod.pins = []; held = bays > 1; count = 0;
-    for (var b = 1; b < bays; b++) { i = Math.round(b * n / bays); Z = x[3 * i + 2]; for (k = -1; k <= 1; k++) { rod.pins.push(i + k); x[3 * (i + k)] = x[3 * (i + k) + 1] = 0; x[3 * (i + k) + 2] = Z + k / n; } }
-    viewSet = false; view = 0; rod.step(20); buttons();
-  }
-  function letGo() { held = false; rod.pins = null; buttons(); wake(); }
-  function buttons() { pick.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-bays") === bays)); }); go.disabled = !held; }
-
-  /* ---------- how many: touching pairs of points that share one middle belong to one supercoil ---------- */
+  /* ---------- how many: the innermost touching pairs; a pair that encloses or overlaps one already counted belongs to the same supercoil ---------- */
   function coils() {
-    var x = rod.x, p = rod.pairs, c = [], g = 0, last = -1, lim = 4.84 * a * a, i; for (i = 0; i < 2 * rod.np; i += 2) { var u = p[i], v = p[i + 1]; if (v - u < 8 * a * N) continue; var dx = x[3 * u] - x[3 * v], dy = x[3 * u + 1] - x[3 * v + 1], dz = x[3 * u + 2] - x[3 * v + 2]; if (dx * dx + dy * dy + dz * dz < lim) c.push((u + v) / 2 / N); }
-    c.sort(function (s, t) { return s - t; }); for (i = 0; i < c.length; i++) { if (last < 0 || c[i] - last > 4 * a) g++; last = c[i]; } return g;
+    var x = rod.x, p = rod.pairs, c = [], g = [], lim = 4.84 * a * a, i, k; for (i = 0; i < 2 * rod.np; i += 2) { var u = p[i], v = p[i + 1]; if (v - u < 8 * a * N) continue; var dx = x[3 * u] - x[3 * v], dy = x[3 * u + 1] - x[3 * v + 1], dz = x[3 * u + 2] - x[3 * v + 2]; if (dx * dx + dy * dy + dz * dz < lim) c.push([u, v]); }
+    c.sort(function (s, t) { return s[1] - s[0] - t[1] + t[0]; }); for (i = 0; i < c.length; i++) { for (k = 0; k < g.length; k++) if (c[i][0] < g[k][1] && c[i][1] > g[k][0]) break; if (k === g.length) g.push(c[i]); } return g.length;
   }
 
-  /* ---------- energy above the state with one supercoil ---------- */
-  var XT = 20, YT = 320;
+  /* ---------- map: tension across, twist upward ---------- */
+  var XT = 3000, YT = 24, COL = ["#232c44", "#7a2a63", "#c96a2b", "#f0b04a"];
+  function critical(T) { return 2 * Math.sqrt(T + Math.PI * Math.PI) * 1.3 / TAU; }
   function chart() {
     var r = Math.min(2, window.devicePixelRatio || 1), w = map.clientWidth, h = map.clientHeight; if (!w) return; map.width = w * r; map.height = h * r; var c = map.getContext("2d"); c.scale(r, r);
-    var L = 42, B = 30, R = 10, T = 24, X = function (t) { return L + (w - L - R) * t / XT; }, Y = function (e) { return h - B - (h - B - T) * (e + 25) / (YT + 25); }, mono = " 'IBM Plex Mono', monospace";
-    c.fillStyle = "#0e1526"; c.fillRect(L, T, w - L - R, h - B - T); c.font = "10px" + mono; c.fillStyle = "rgba(200,208,226,.8)"; c.textAlign = "left"; c.fillText("extra energy, EI/L", L, 13); c.textAlign = "center"; [0, 5, 10, 15, 20].forEach(function (t) { c.fillText(t, X(t), h - B + 13); }); c.fillText("twist, turns", X(10), h - 4); c.textAlign = "right"; c.strokeStyle = "rgba(200,208,226,.12)"; c.lineWidth = 1;
-    [0, 100, 200, 300].forEach(function (e) { c.fillText(e, L - 6, Y(e) + 3); c.beginPath(); c.moveTo(X(0), Y(e)); c.lineTo(X(XT), Y(e)); c.stroke(); });
-    function curve(P, col, lab) { c.beginPath(); P.forEach(function (q) { c.lineTo(X(q[0]), Y(q[1])); }); c.strokeStyle = col; c.lineWidth = 2.5; c.stroke(); var e = [0, Math.max.apply(null, P.slice(-5).map(function (q) { return q[1]; }))]; c.fillStyle = "rgba(233,237,247,.92)"; c.textAlign = "right"; c.font = "500 11px" + mono; c.fillText(lab, X(XT) - 6, Y(e[1]) - 7); }
-    curve([[3, 0], [20, 0]], "#ffc27a", "one supercoil"); curve(TWO, "#f0713f", "two"); curve(THREE, "#c14a8a", "three");
-    var t = rod.Phi / TAU, e = Math.max(-25, Math.min(YT, rod.E - one(t))); c.beginPath(); c.arc(X(t), Y(e), 5, 0, TAU); c.fillStyle = "#fff"; c.fill(); c.lineWidth = 2; c.strokeStyle = "#080d1a"; c.stroke();
+    var L = 40, B = 30, R = 10, T = 26, X = function (t) { return L + (w - L - R) * t / XT; }, Y = function (t) { return h - B - (h - B - T) * t / YT; }, mono = " 'IBM Plex Mono', monospace", i, k, M = MAP[which];
+    function edge(G, i, top) { return i === 0 ? 0 : i === G.length ? top : (G[i - 1] + G[i]) / 2; }
+    c.fillStyle = COL[0]; c.fillRect(L, T, w - L - R, h - B - T); c.save(); c.beginPath(); c.moveTo(X(0), Y(YT)); for (k = 0; k <= 60; k++) c.lineTo(X(XT * k / 60), Y(critical(XT * k / 60))); c.lineTo(X(XT), Y(YT)); c.closePath(); c.clip();
+    for (i = 0; i < TG.length; i++) for (k = 0; k < PG.length; k++) { var x0 = X(edge(TG, i, XT)), x1 = X(edge(TG, i + 1, XT)), y0 = Y(edge(PG, k, YT)), y1 = Y(edge(PG, k + 1, YT)); c.fillStyle = COL[Math.min(3, Math.max(1, M[i][k]))]; c.fillRect(x0 - 0.5, y1 - 0.5, x1 - x0 + 1, y0 - y1 + 1); } c.restore();
+    c.beginPath(); for (k = 0; k <= 60; k++) c.lineTo(X(XT * k / 60), Y(critical(XT * k / 60))); c.strokeStyle = "rgba(233,237,247,.7)"; c.lineWidth = 1.3; c.stroke();
+    c.font = "10px" + mono; c.textAlign = "left"; var lx = L; ["straight", "one", "two", "three"].forEach(function (s, q) { if (q === 3 && !M.some(function (v) { return v.indexOf(3) >= 0; })) return; if (q === 2 && !M.some(function (v) { return v.indexOf(2) >= 0; })) return; c.fillStyle = COL[q]; c.fillRect(lx, 7, 9, 9); c.strokeStyle = "rgba(233,237,247,.35)"; c.lineWidth = 1; c.strokeRect(lx, 7, 9, 9); c.fillStyle = "rgba(233,237,247,.9)"; c.fillText(s, lx + 13, 15); lx += c.measureText(s).width + 27; });
+    c.fillStyle = "rgba(200,208,226,.8)"; c.textAlign = "center"; [0, 1000, 2000, 3000].forEach(function (t) { c.fillText(t, Math.min(X(t), w - R - 10), h - B + 12); }); c.fillText("tension, EI/L²", X(1500), h - 5); c.textAlign = "right"; [0, 8, 16, 24].forEach(function (t) { c.fillText(t, L - 6, Y(t) + 3); }); c.save(); c.translate(11, (Y(0) + Y(YT)) / 2); c.rotate(-Math.PI / 2); c.textAlign = "center"; c.fillText("twist, turns", 0, 0); c.restore();
+    var u = rod.Phi / TAU, v = rod.T; if (Math.abs(want.turns - u) + Math.abs(want.T - v) / 100 > 0.05) { c.strokeStyle = "rgba(255,255,255,.6)"; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(X(v), Y(u)); c.lineTo(X(want.T), Y(want.turns)); c.stroke(); c.setLineDash([]); c.beginPath(); c.arc(X(want.T), Y(want.turns), 5, 0, TAU); c.stroke(); }
+    c.beginPath(); c.arc(X(v), Y(u), 5, 0, TAU); c.fillStyle = "#fff"; c.fill(); c.lineWidth = 2; c.strokeStyle = "#080d1a"; c.stroke();
+    map._f = function (e) { var b = map.getBoundingClientRect(); return { turns: Math.max(0, Math.min(YT, (h - B - (e.clientY - b.top)) / (h - B - T) * YT)), T: Math.max(200, Math.min(XT, (e.clientX - b.left - L) / (w - L - R) * XT)) }; };
   }
 
   /* ---------- words and numbers ---------- */
   var last = "", NUM = ["No", "One", "Two", "Three", "Four", "Five"];
   function report() {
-    rod.force(true); count = coils(); var W = Math.abs(rod.writhe()), t = rod.Phi / TAU, loops = count && W / count < 1.3, st, tx, k = NUM[Math.min(5, count)];
-    if (!count) { st = t < 1 ? "Slack wire" : "Storing twist"; tx = held ? "Held at " + (bays === 2 ? "one point" : "two points") + ", so each free stretch acts as a wire of its own." : "The ends are held at 60% of the length of the wire."; }
-    else { st = k + (loops ? " loop" : " supercoil") + (count > 1 ? "s" : ""); tx = held ? "Each free stretch has made its own. Press Let go." : count > 1 ? "They stay without the holds. One supercoil at this twist would have less energy." : "The slack has collected in one place."; }
+    rod.force(true); count = coils(); var W = Math.abs(rod.writhe()), t = rod.Phi / TAU, st, tx, k = NUM[Math.min(5, count)];
+    if (!count) { if (W > 0.3) { st = "Buckling"; tx = "The wire has passed its critical twist and starts to coil."; } else { st = t < 0.05 ? "Straight" : "Twisted, still straight"; tx = "All of the rotation is stored as twist. Add more turns."; } }
+    else { st = k + " supercoil" + (count > 1 ? "s" : ""); tx = count > 1 ? "The wire is held only at its ends. Each supercoil has its own end loop." : "One loop has taken up the extra twist. Try a longer wire, or more tension and more turns."; }
     if (st + tx !== last) { name.textContent = st; say.textContent = tx; last = st + tx; }
-    rd[0].textContent = t.toFixed(1); rd[1].textContent = count; rd[2].textContent = rod.M.toFixed(0); rd[3].textContent = W.toFixed(1);
+    rd[0].textContent = t.toFixed(1); rd[1].textContent = count; rd[2].textContent = W.toFixed(1); rd[3].textContent = (100 * rod.x[3 * N + 2]).toFixed(0) + "%";
   }
-  function labels() { oTw.textContent = want.toFixed(1) + " turns"; sTw.setAttribute("aria-valuetext", oTw.textContent); }
-  function set(t) { want = t; sTw.value = t; labels(); wake(); }
+  function labels() { oTw.textContent = want.turns.toFixed(1) + " turns"; oTe.textContent = Math.round(want.T); sTw.setAttribute("aria-valuetext", oTw.textContent); sTe.setAttribute("aria-valuetext", "tension " + oTe.textContent); pick.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-wire") === which)); }); }
+  function set(o) { if (o.turns != null) want.turns = o.turns; if (o.T != null) want.T = o.T; sTw.value = want.turns; sTe.value = want.T; labels(); wake(); }
   function wake() { quiet = 0; if (!live) { live = true; loop.t = 0; requestAnimationFrame(loop); } }
+  function fresh() { rod.T = want.T; rod.Phi = 0; rod.reset(); viewSet = false; born = false; tick = 0; rod.step(20); }
+  function wire(k) { which = k; rod = new window.Rod(N, { a: WIRE[k] }); a = rod.a; box._rod = rod; fresh(); snapView = true; labels(); wake(); }
 
   /* ---------- time ---------- */
   function physics(ms, most) {
-    var t0 = performance.now(), P = want * TAU, k = 0; while (performance.now() - t0 < ms && k < most) { rod.Phi += Math.max(-0.04, Math.min(0.04, P - rod.Phi)); rod.step(20); k += 20; }
-    return Math.abs(P - rod.Phi) < 1e-9 && rod.kin < 1e-12;
+    var t0 = performance.now(), P = want.turns * TAU, k = 0;
+    while (performance.now() - t0 < ms && k < most) {
+      var dp = P - rod.Phi, dT = want.T - rod.T; rod.Phi += Math.max(-0.03, Math.min(0.03, dp)); rod.T += Math.max(-2, Math.min(2, dT)); rod.step(20); k += 20; tick += 20;
+      if (tick % 2000 === 0 && rod.lateral() < 2 * a) rod.kick(1);      /* small disturbances, only while the wire is straight */
+    }
+    return Math.abs(P - rod.Phi) < 1e-9 && Math.abs(want.T - rod.T) < 1e-9 && rod.kin < 1e-12;
   }
   function turnView(fast) {
-    var x = rod.x, m = 0, b = 0, i; for (i = 1; i < N; i++) { var h = x[3 * i] * x[3 * i] + x[3 * i + 1] * x[3 * i + 1]; if (h > m) { m = h; b = i; } } if (Math.sqrt(m) < 2 * a) return;
-    var g = Math.PI - Math.atan2(x[3 * b + 1], x[3 * b]), d = Math.atan2(Math.sin(g - view), Math.cos(g - view)); view += viewSet && !fast ? 0.05 * d : d; viewSet = true;
+    var x = rod.x, m = 0, b = 0, i; for (i = 1; i < N; i++) { var h = x[3 * i] * x[3 * i] + x[3 * i + 1] * x[3 * i + 1]; if (h > m) { m = h; b = i; } } if (Math.sqrt(m) < 4 * a) return;
+    var g = Math.PI - Math.atan2(x[3 * b + 1], x[3 * b]), d = Math.atan2(Math.sin(g - view), Math.cos(g - view)); view += viewSet && !fast ? 0.04 * d : d; viewSet = true;
   }
   function loop() {
     if (!seen || document.hidden) { live = false; return; }
-    var now = performance.now(), el = Math.min(40, now - (loop.t || now)); loop.t = now; var calm = physics(11, Math.max(60, 20 * el)); turnView(); draw(); if ((loop.n = (loop.n || 0) + 1) % 4 === 0) { report(); chart(); }
+    var now = performance.now(), el = Math.min(40, now - (loop.t || now)); loop.t = now; var calm = physics(12, Math.max(60, 40 * el)); turnView(); draw(); if ((loop.n = (loop.n || 0) + 1) % 4 === 0) { report(); chart(); }
     quiet = calm ? quiet + 1 : 0; if (quiet > 90) { report(); chart(); live = false; return; } requestAnimationFrame(loop);
   }
-  sTw.addEventListener("input", function () { set(+sTw.value); }); go.addEventListener("click", letGo);
-  pick.forEach(function (b) { b.addEventListener("click", function () { bays = +b.getAttribute("data-bays"); lay(); snapView = true; if (want < 12) set(12); wake(); }); });
+  sTw.addEventListener("input", function () { set({ turns: +sTw.value }); }); sTe.addEventListener("input", function () { set({ T: +sTe.value }); }); go.addEventListener("click", function () { fresh(); snapView = true; set({ turns: 0 }); });
+  pick.forEach(function (b) { b.addEventListener("click", function () { wire(+b.getAttribute("data-wire")); }); });
+  var down = false; map.addEventListener("pointerdown", function (e) { down = true; map.setPointerCapture(e.pointerId); set(map._f(e)); }); map.addEventListener("pointermove", function (e) { if (down) set(map._f(e)); }); ["pointerup", "pointercancel"].forEach(function (k) { map.addEventListener(k, function () { down = false; }); });
   window.addEventListener("resize", function () { draw(); chart(); }); document.addEventListener("visibilitychange", function () { if (!document.hidden) wake(); });
-  lay(); labels(); turnView(true); draw(); report(); chart(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(chart); live = false; var first = true;
-  new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) { if (first && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) set(12); first = false; wake(); } }, { threshold: 0.35 }).observe(cv);
-  box._rod = rod; box._set = set; box._go = letGo; box._bays = function (b) { bays = b; lay(); }; box._sim = function (steps) { var c = false; for (var k = 0; k < steps && !c; k += 420) c = physics(1e9, 420); turnView(true); snapView = true; draw(); report(); chart(); return k; };
+  fresh(); labels(); draw(); report(); chart(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(chart); live = false; var first = true;
+  new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) { if (first && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) set({ turns: 19 }); first = false; wake(); } }, { threshold: 0.35 }).observe(cv);
+  box._rod = rod; box._set = set; box._wire = wire; box._sim = function (steps) { var c = false; for (var k = 0; k < steps && !c; k += 420) c = physics(1e9, 420); turnView(true); snapView = true; draw(); report(); chart(); return k; };
 })();
